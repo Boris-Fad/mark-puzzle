@@ -1,0 +1,10 @@
+import { chromium } from '/workspace/mark-v2/app/node_modules/playwright/index.mjs';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await (await b.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true })).newPage();
+const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
+await p.addInitScript(() => localStorage.setItem('mark2-profile', JSON.stringify({ ver: 3, char: 'kitten', names: {}, levels: { rebus: 3, math: 4, logic: 2, jigsaw: 2 }, sessions: [], trophies: [], bookDone: 0 })));
+await p.goto('http://localhost:8801/'); await p.waitForTimeout(800);
+console.log(await p.evaluate(() => Object.keys(localStorage)));
+await p.click('text=Поехали!'); await p.waitForTimeout(500);
+console.log(await p.evaluate(() => Object.entries(localStorage).map(([k, v]) => k + ':' + v.slice(0, 160))));
+console.log('errors', errs); await b.close();

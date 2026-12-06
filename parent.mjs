@@ -1,0 +1,10 @@
+import { chromium } from '/workspace/mark-v2/app/node_modules/playwright/index.mjs';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await (await b.newContext({ viewport: { width: 1000, height: 1400 } })).newPage();
+const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
+await p.goto('http://localhost:8799/parent'); await p.waitForTimeout(700);
+await p.screenshot({ path: 'shots/parent0.png' });
+for (const d of '5924') await p.click('button:text-is("' + d + '")'); await p.click('text=Открыть'); await p.waitForTimeout(1200);
+await p.screenshot({ path: 'shots/parent1.png' });
+console.log(await p.locator('[data-testid=v2-panel]').count(), JSON.stringify(errs));
+await b.close();

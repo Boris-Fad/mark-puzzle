@@ -1,0 +1,26 @@
+# Secrets and local env
+.env
+.env.*
+!.env.example
+
+# Runtime / private play data
+data/
+**/data/
+
+# Dependencies and build output
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+
+# Logs and OS
+*.log
+.DS_Store
+
+# Temp / local generation
+tts-tmp/
+tts-test/
+shots/
+playwright-report/
+test-results/

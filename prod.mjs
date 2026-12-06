@@ -1,0 +1,11 @@
+import { chromium } from '/workspace/mark-v2/app/node_modules/playwright/index.mjs';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+const p = await (await b.newContext({ viewport: { width: 1180, height: 820 } })).newPage();
+const errs = []; p.on('pageerror', (e) => errs.push(String(e))); p.on('requestfailed', (r) => errs.push('fail ' + r.url()));
+await p.goto('https://mark-puzzle-production.up.railway.app/'); await p.waitForTimeout(1000);
+await p.click('text=Поехали!'); await p.waitForTimeout(800);
+await p.screenshot({ path: 'shots/prod-home.png' });
+await p.click('text=Играть'); await p.waitForTimeout(1500);
+console.log('opts', await p.locator('.opt').count(), 'errors', JSON.stringify(errs));
+await p.screenshot({ path: 'shots/prod-play.png' });
+await b.close();
